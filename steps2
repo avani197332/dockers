@@ -1,0 +1,154 @@
+
+# ==========================================
+# SCENARIO 1: JAVA EMPLOYEE GROSS SALARY
+# ==========================================
+
+docker pull eclipse-temurin:21
+
+mkdir EmployeeSalary
+cd EmployeeSalary
+
+cat > EmployeeSalary.java <<'EOF'
+import java.util.Scanner;
+
+public class EmployeeSalary {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Basic Salary: ");
+        double basic = sc.nextDouble();
+
+        System.out.print("Enter HRA: ");
+        double hra = sc.nextDouble();
+
+        System.out.print("Enter DA: ");
+        double da = sc.nextDouble();
+
+        double gross = basic + hra + da;
+
+        System.out.println("Gross Salary = " + gross);
+    }
+}
+EOF
+
+docker run -it --rm -v "$PWD":/app -w /app eclipse-temurin:21 bash
+
+# Inside container:
+javac EmployeeSalary.java
+java EmployeeSalary
+exit
+
+
+# ==========================================
+# SCENARIO 2: RUN PYTHON APPLICATION
+# ==========================================
+
+docker pull python:3.12
+
+docker images
+
+docker run -it --name python-container python:3.12
+
+# Inside Python interpreter:
+print("Hello World!")
+print("Python running inside Docker")
+
+# Check Python version:
+python --version
+
+exit()
+
+
+# ==========================================
+# SCENARIO 3: COLLEGE LIBRARY WEBSITE
+# BUILD IMAGE AND PUSH TO DOCKER HUB
+# ==========================================
+
+mkdir LibraryWebsite
+cd LibraryWebsite
+
+cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Library</title>
+</head>
+<body>
+    <h1>College Library</h1>
+
+    <h2>Available Books</h2>
+    <p>Java, Python, DBMS, Data Structures</p>
+
+    <h2>Book Categories</h2>
+    <p>Programming, Science, Mathematics</p>
+
+    <h2>Library Timings</h2>
+    <p>9:00 AM to 5:00 PM</p>
+
+    <h2>Membership Details</h2>
+    <p>Students and Faculty can register.</p>
+
+    <h2>Library Facilities</h2>
+    <p>Reading Room, Wi-Fi, Computer Access</p>
+</body>
+</html>
+EOF
+
+cat > Dockerfile <<'EOF'
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+EOF
+
+docker build -t library-image:v1 .
+
+docker images
+
+docker run -d -p 8080:80 --name library-container library-image:v1
+
+docker ps
+
+# Open http://localhost:8080
+
+docker login
+
+docker tag library-image:v1 YOUR_USERNAME/library-image:v1
+
+docker push YOUR_USERNAME/library-image:v1
+
+
+# ==========================================
+# SCENARIO 4: OFFICIAL NGINX IMAGE
+# ==========================================
+
+docker pull nginx
+
+docker images
+
+docker run -d -p 8080:80 --name nginx-container nginx
+
+docker ps
+
+# Open http://localhost:8080
+
+docker stop nginx-container
+
+docker rm nginx-container
+
+
+# ==========================================
+# IMPORTANT DOCKER COMMANDS
+# ==========================================
+
+docker pull IMAGE_NAME
+docker images
+docker run IMAGE_NAME
+docker ps
+docker ps -a
+docker build -t IMAGE_NAME .
+docker login
+docker tag IMAGE_NAME USERNAME/IMAGE_NAME
+docker push USERNAME/IMAGE_NAME
+docker stop CONTAINER_NAME
+docker rm CONTAINER_NAME
+docker rmi IMAGE_NAME
