@@ -1,0 +1,147 @@
+
+
+
+==================================================
+HANDS-ON 1: RUN JAVA APPLICATION INSIDE DOCKER
+==================================================
+
+STEP 1: Download Java Docker image
+----------------------------------
+docker pull tikivn/oraclejava:11.0.16-jdk
+
+STEP 2: Verify downloaded image
+--------------------------------
+docker images
+
+STEP 3: Create and run container
+---------------------------------
+docker run -it --name myjav tikivn/oraclejava:11.0.16-jdk bash
+
+STEP 4: Check Java version
+---------------------------
+java -version
+
+STEP 5: Check Java compiler version
+------------------------------------
+javac -version
+
+STEP 6: Create Java application
+-------------------------------
+cat > hello.java <<'EOF'
+public class hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+        System.out.println("Welcome to Docker and Java!");
+    }
+}
+EOF
+
+STEP 7: Compile Java application
+---------------------------------
+javac hello.java
+
+STEP 8: Execute Java application
+---------------------------------
+java hello
+
+STEP 9: Exit Docker container
+------------------------------
+exit
+
+
+==================================================
+HANDS-ON 2: CREATE A CUSTOM DOCKER IMAGE
+==================================================
+
+STEP 1: Create project folder
+------------------------------
+mkdir my-docker-app
+
+STEP 2: Navigate into project folder
+-------------------------------------
+cd my-docker-app
+
+STEP 3: Open project in VS Code
+--------------------------------
+code .
+
+STEP 4: Create index.html
+--------------------------
+(Create index.html in VS Code and save it.)
+
+STEP 5: Create Dockerfile
+-------------------------
+(Create a file named Dockerfile without extension.)
+
+Dockerfile contents:
+
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+STEP 6: Build custom Docker image
+----------------------------------
+docker build -t my-docker-app .
+
+STEP 7: Verify created Docker image
+------------------------------------
+docker images
+
+STEP 8: Run Docker image in container
+---------------------------------------
+docker run -d -p 8080:80 --name myweb my-docker-app:latest
+
+STEP 9: Verify running container
+---------------------------------
+docker ps
+
+STEP 10: Open website in browser
+----------------------------------
+http://localhost:8080
+
+
+==================================================
+HANDS-ON 3: CREATE AND PUSH DOCKER IMAGE TO DOCKER HUB
+==================================================
+
+STEP 1: Navigate to project folder
+-----------------------------------
+cd my-docker-app
+
+STEP 2: Build custom Docker image
+----------------------------------
+docker build -t my-docker-app .
+
+STEP 3: Verify created image
+------------------------------
+docker images
+
+STEP 4: Run custom Docker image
+--------------------------------
+docker run -d -p 8080:80 --name myweb my-docker-app:latest
+
+STEP 5: Verify running container
+---------------------------------
+docker ps
+
+STEP 6: Open application in browser
+------------------------------------
+http://localhost:8080
+
+STEP 7: Login to Docker Hub
+----------------------------
+docker login
+
+STEP 8: Tag custom Docker image
+--------------------------------
+docker tag my-docker-app USERNAME/my-docker-app:latest
+
+STEP 9: Push image to Docker Hub
+---------------------------------
+docker push USERNAME/my-docker-app:latest
+
+STEP 10: Verify image in Docker Hub
+------------------------------------
+(Open https://hub.docker.com/ and check Repositories.)
+
+
